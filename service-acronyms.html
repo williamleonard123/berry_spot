@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Berry Spot — Service Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #3D1A4B;
+    --plum-mid: #5A2D6A;
+    --plum-light: #7B4A8C;
+    --lime: #C8E542;
+    --lime-soft: #D4ED6A;
+    --cream: #FFF9F0;
+    --white: #FFFFFF;
+    --warm-gray: #6B5F6F;
+    --light-gray: #F3EFF5;
+    --gold: #F5C842;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--plum);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--plum);
+    color: var(--white);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--cream);
+    border-radius: 50% 50% 0 0;
+  }
+  .header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header h1 span {
+    color: var(--lime);
+  }
+  .header .subtitle {
+    font-size: 15px;
+    opacity: 0.8;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .header .tagline {
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--lime-soft);
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* GOLDEN RULES */
+  .golden-rules {
+    max-width: 900px;
+    margin: 40px auto 20px;
+    padding: 0 24px;
+  }
+  .golden-rules-card {
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-mid) 100%);
+    border-radius: 16px;
+    padding: 28px 32px;
+    color: var(--white);
+  }
+  .golden-rules-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--lime);
+    margin-bottom: 16px;
+  }
+  .golden-rules-card .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+  }
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .rule-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--lime);
+    color: var(--plum);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 1px;
+  }
+
+  /* NAV */
+  .nav {
+    max-width: 900px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 12px 24px;
+    border-radius: 100px;
+    border: 2.5px solid var(--plum);
+    background: var(--white);
+    color: var(--plum);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .nav-btn:hover {
+    background: var(--plum);
+    color: var(--lime);
+  }
+  .nav-btn.active {
+    background: var(--plum);
+    color: var(--lime);
+  }
+
+  /* SECTIONS */
+  .section-container {
+    max-width: 900px;
+    margin: 24px auto 60px;
+    padding: 0 24px;
+  }
+
+  .acronym-section {
+    display: none;
+  }
+  .acronym-section.active {
+    display: block;
+  }
+
+  /* ACRONYM HEADER */
+  .acronym-header {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    border: 2px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .acronym-big {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    letter-spacing: -2px;
+    color: var(--plum);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .acronym-big span {
+    color: var(--plum-light);
+    font-size: 40px;
+  }
+  .acronym-summary {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+  .acronym-summary strong {
+    color: var(--plum);
+  }
+
+  /* STEP CARD */
+  .step-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 0;
+    margin-bottom: 16px;
+    border: 2px solid var(--light-gray);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step-card:hover {
+    border-color: var(--lime);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .step-letter {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--plum);
+    color: var(--lime);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+  }
+  .step-title-area {
+    flex: 1;
+  }
+  .step-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--plum);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .step-subtitle {
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-top: 2px;
+  }
+  .step-toggle {
+    font-size: 20px;
+    color: var(--plum-light);
+    transition: transform 0.2s;
+  }
+  .step-card.open .step-toggle {
+    transform: rotate(180deg);
+  }
+
+  .step-body {
+    display: none;
+    padding: 0 24px 24px 88px;
+  }
+  .step-card.open .step-body {
+    display: block;
+  }
+
+  .verbiage-group {
+    margin-bottom: 16px;
+  }
+  .verbiage-group:last-child {
+    margin-bottom: 0;
+  }
+  .verbiage-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--plum-light);
+    margin-bottom: 8px;
+  }
+
+  .cue {
+    padding: 8px 14px;
+    background: var(--light-gray);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+    border-left: 3px solid var(--lime);
+  }
+  .cue.tip {
+    background: #FEF9E7;
+    border-left-color: var(--gold);
+  }
+  .cue em {
+    color: var(--plum);
+    font-style: italic;
+  }
+  .cue strong {
+    color: var(--plum);
+    font-weight: 600;
+  }
+
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .do-box, .dont-box {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .do-box {
+    background: #E8F5E9;
+    border-left: 3px solid #4CAF50;
+  }
+  .dont-box {
+    background: #FFEBEE;
+    border-left: 3px solid #E53935;
+  }
+  .do-box .label, .dont-box .label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .do-box .label { color: #2E7D32; }
+  .dont-box .label { color: #C62828; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--warm-gray);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .header h1 { font-size: 30px; }
+    .golden-rules-card .rules-grid { grid-template-columns: 1fr; }
+    .acronym-header { flex-direction: column; text-align: center; }
+    .acronym-big { font-size: 42px; }
+    .step-body { padding-left: 24px; }
+    .do-dont { grid-template-columns: 1fr; }
+    .nav-btn { font-size: 14px; padding: 10px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="subtitle">The Berry Spot — Staff Training</div>
+  <h1>Service <span>Playbook</span></h1>
+  <div class="tagline">4 Acronym Options for End-to-End Guest Experience</div>
+</div>
+
+<div class="golden-rules">
+  <div class="golden-rules-card">
+    <h2>⚡ Golden Rules of Upselling</h2>
+    <div class="rules-grid">
+      <div class="rule-item">
+        <div class="rule-icon">1</div>
+        <div><strong>Never ask yes/no questions.</strong> Use either/or and assumptive language: <em>"Whey or vegan protein?"</em> not <em>"Would you like protein?"</em></div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">2</div>
+        <div><strong>Anchor to mid-high sizes.</strong> Say <em>"Most people go Médio or Grande"</em> — never lead with Mini.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">3</div>
+        <div><strong>Recommend with confidence.</strong> Personal picks build trust: <em>"My favourite is the Grande with granola and honey."</em></div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">4</div>
+        <div><strong>One upsell attempt is enough.</strong> If they say no, move on gracefully — never make them uncomfortable.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <button class="nav-btn active" onclick="showSection('scoop')">🍨 SCOOP</button>
+  <button class="nav-btn" onclick="showSection('blend')">🥤 BLEND</button>
+  <button class="nav-btn" onclick="showSection('fresh')">🌿 FRESH</button>
+  <button class="nav-btn" onclick="showSection('berry')">🫐 BERRY</button>
+</div>
+
+<div class="section-container">
+
+<!-- ============ SCOOP ============ -->
+<div class="acronym-section active" id="scoop">
+  <div class="acronym-header">
+    <div class="acronym-big">SCOOP</div>
+    <div class="acronym-summary"><strong>Best for:</strong> Intuitive training with two natural upsell moments. The double-O structure creates separate touchpoints for bowl building and add-ons. On-brand name that's easy to remember.</div>
+  </div>
+
+  <!-- S -->
+  <div class="step-card open">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">S</div>
+      <div class="step-title-area">
+        <div class="step-title">Smile & Greet</div>
+        <div class="step-subtitle">Energy and eye contact before they reach the counter</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"Welcome to The Berry Spot!"</em></div>
+        <div class="cue"><em>"Hey! Good to see you!"</em> — for returning customers</div>
+        <div class="cue"><em>"Come on in — what can we make for you today?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Remember</div>
+        <div class="cue tip">Keep it high-energy. Make eye contact before they reach the counter. The greeting sets the tone for the entire transaction.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">C</div>
+      <div class="step-title-area">
+        <div class="step-title">Check Their Experience</div>
+        <div class="step-subtitle">Determine if they need guidance or a fast-track</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"Have you had our açaí before, or is this your first time?"</em></div>
+        <div class="cue"><em>"Have you been to The Berry Spot before?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If New</div>
+        <div class="cue"><em>"Amazing — let me walk you through it, it's super easy."</em></div>
+        <div class="cue"><em>"Want me to talk you through the options? Takes two seconds."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If Returning</div>
+        <div class="cue"><em>"Welcome back! Going with your usual or mixing it up today?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If Hesitating at Menu</div>
+        <div class="cue"><em>"Want me to talk you through it? It's really simple once you see how it works."</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O1 -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">O</div>
+      <div class="step-title-area">
+        <div class="step-title">Orient & Recommend</div>
+        <div class="step-subtitle">Guide them to the right size and build — anchor mid-high</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Walk the Build (New Customers)</div>
+        <div class="cue"><em>"So you pick your size first, then we load it up with unlimited toppings — as many as you want."</em></div>
+        <div class="cue"><em>"Most people go with the Médio or Grande — Grande's our most popular because you get the premium toppings included."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Steer by Occasion</div>
+        <div class="cue"><strong>Post-workout:</strong> <em>"The Grande with protein, banana, and granola is basically a full recovery meal."</em></div>
+        <div class="cue"><strong>Quick snack:</strong> <em>"The Médio is perfect — still plenty of room for all your toppings."</em></div>
+        <div class="cue"><strong>Treating themselves:</strong> <em>"Go Grande — you deserve it. We'll stack it up for you."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Pre-Built Bowls</div>
+        <div class="cue"><em>"If you're into fitness, our Recovery bowl is amazing — 25 grams of protein, peanut butter, the lot."</em></div>
+        <div class="cue"><em>"Our Green Fuel is perfect for pre-workout — matcha chia pudding, kiwi, oats, the works."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Guide Toppings</div>
+        <div class="cue"><em>"Our most popular combo is granola, banana, honey, and pumpkin seeds — want me to start with that?"</em></div>
+      </div>
+      <div class="do-dont">
+        <div class="do-box"><div class="label">✓ Do</div>Anchor to Médio/Grande. Use social proof: "most popular," "best seller."</div>
+        <div class="dont-box"><div class="label">✗ Don't</div>Never start by mentioning Mini. If they ask for it, that's fine — don't lead with it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O2 -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">O</div>
+      <div class="step-title-area">
+        <div class="step-title">One More (Upsell)</div>
+        <div class="step-subtitle">Second touchpoint — drinks, protein, take-home</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Protein (Either/Or)</div>
+        <div class="cue"><em>"Are you adding whey or vegan protein today?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Smoothie (Assumptive)</div>
+        <div class="cue"><em>"Which smoothie are you grabbing with that — Original or Tropical?"</em></div>
+        <div class="cue"><em>"The Tropical is really refreshing if you want something lighter alongside your bowl."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Drizzles & Extras</div>
+        <div class="cue"><em>"Want me to finish it with honey or peanut butter on top? Most people add one."</em></div>
+        <div class="cue"><em>"Want some fresh strawberry or blueberry on that? It's only 60 cents."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Take-Home</div>
+        <div class="cue"><em>"Have you tried our açaí sorbet? It's amazing to keep at home — same açaí we use here."</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">P</div>
+      <div class="step-title-area">
+        <div class="step-title">Personalise the Close</div>
+        <div class="step-subtitle">Affirm their choice and plant the seed for a return visit</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"Enjoy your bowl! That one's going to be amazing."</em></div>
+        <div class="cue"><em>"That's a great combo — you're going to love it."</em></div>
+        <div class="cue"><em>"See you next time!"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Personalise</div>
+        <div class="cue tip">If they mentioned gym/work/plans: <em>"Enjoy the workout!"</em> / <em>"Have a great afternoon!"</em> Use their name if visible on the order or they're a regular.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BLEND ============ -->
+<div class="acronym-section" id="blend">
+  <div class="acronym-header">
+    <div class="acronym-big">BLEND</div>
+    <div class="acronym-summary"><strong>Best for:</strong> Consultative selling. The Learn step uncovers the customer's goal/mood, giving staff a natural hook for bigger orders. Great for staff who are comfortable having a quick conversation.</div>
+  </div>
+
+  <!-- B -->
+  <div class="step-card open">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">B</div>
+      <div class="step-title-area">
+        <div class="step-title">Begin Warm</div>
+        <div class="step-subtitle">Casual, Brazilian-friendly energy from the first second</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"Hey! Welcome in."</em></div>
+        <div class="cue"><em>"Good morning! What are we making for you today?"</em></div>
+        <div class="cue"><em>"Hey, welcome to The Berry Spot — come on up!"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Remember</div>
+        <div class="cue tip">Match the energy to the moment — morning crowd gets bright and quick, evening gets relaxed. If there's a queue, acknowledge people waiting: <em>"Be right with you!"</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- L -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">L</div>
+      <div class="step-title-area">
+        <div class="step-title">Learn</div>
+        <div class="step-subtitle">Uncover their goal — this drives every recommendation that follows</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Opening Questions</div>
+        <div class="cue"><em>"First time here?"</em></div>
+        <div class="cue"><em>"What's your vibe today — something light and fruity, or more of a meal?"</em></div>
+        <div class="cue"><em>"Are you after something refreshing or something more filling?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Read the Cues</div>
+        <div class="cue"><strong>In gym gear:</strong> <em>"Just finished a workout?"</em> → Segue to Recovery bowl or protein add-on</div>
+        <div class="cue"><strong>With a friend:</strong> <em>"Grabbing this for yourself or sharing?"</em> → Encourages individual purchases</div>
+        <div class="cue"><em>"Any allergies or anything you don't like? Just so I can point you the right way."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Listen & Steer</div>
+        <div class="cue tip">If they say <strong>"healthy"</strong> → steer toward seeds, protein, fresh fruit. If they say <strong>"treat"</strong> → steer toward granola, honey, condensed milk, peanut butter.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">E</div>
+      <div class="step-title-area">
+        <div class="step-title">Elevate</div>
+        <div class="step-subtitle">Size anchoring, pre-built bowls, topping confidence</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Size Anchoring</div>
+        <div class="cue"><em>"I'd go Grande for that — you get the extra premium toppings and it's a proper meal."</em></div>
+        <div class="cue"><em>"The Grande with granola and honey is our number one seller."</em></div>
+        <div class="cue"><strong>If they pick Small:</strong> <em>"For a dollar more you can jump to Médio and you get way more toppings space — worth it."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Pre-Built Recommendations</div>
+        <div class="cue"><em>"Our Green Fuel bowl is perfect for pre-workout — matcha chia pudding, kiwi, oats, the works."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Topping Confidence</div>
+        <div class="cue"><em>"You've got to try the cacao nibs with peanut butter and banana — that's my go-to."</em></div>
+        <div class="cue"><em>"Want me to just build you my favourite? Trust me, it's good."</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- N -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">N</div>
+      <div class="step-title-area">
+        <div class="step-title">Nudge</div>
+        <div class="step-subtitle">Assumptive upsell — drinks, protein, add-ons</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Smoothie (Assumptive)</div>
+        <div class="cue"><em>"Which smoothie are you grabbing with that — Original or Tropical?"</em></div>
+        <div class="cue"><em>"A lot of people grab a smoothie for later — we can make it alongside your bowl."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Protein & Add-Ons</div>
+        <div class="cue"><em>"Want me to add protein? Whey's great for recovery, vegan if you prefer plant-based."</em></div>
+        <div class="cue"><em>"Our matcha lemonade is really popular if you want something refreshing on the side."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Groups</div>
+        <div class="cue"><em>"Anyone else want to add a smoothie? I can do them all together."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If They're Already Spending Well</div>
+        <div class="cue tip">Lighter touch: <em>"Want me to drizzle some honey on top to finish it off?"</em> — don't oversell.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">D</div>
+      <div class="step-title-area">
+        <div class="step-title">Delight</div>
+        <div class="step-subtitle">The last impression is what they remember</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"That one looks incredible — enjoy!"</em></div>
+        <div class="cue"><em>"Great choices — you're going to love that combo."</em></div>
+        <div class="cue"><em>"Come back and tell me what you think!"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Remember</div>
+        <div class="cue tip">Hand the bowl with both hands or present it with pride — it's part of the experience. The handoff is a mini-moment, not just a transaction.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FRESH ============ -->
+<div class="acronym-section" id="fresh">
+  <div class="acronym-header">
+    <div class="acronym-big">FRESH</div>
+    <div class="acronym-summary"><strong>Best for:</strong> Situational awareness. The Read step teaches staff to adapt their approach based on who's in front of them — rushed, browsing, with kids, post-gym. Strong Educate step uses social proof anchoring.</div>
+  </div>
+
+  <!-- F -->
+  <div class="step-card open">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">F</div>
+      <div class="step-title-area">
+        <div class="step-title">First Impression</div>
+        <div class="step-subtitle">Greet within 3 seconds — no exceptions</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"Hey! Welcome to The Berry Spot!"</em></div>
+        <div class="cue"><em>"Good to see you — what are we building today?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If Hands Are Busy</div>
+        <div class="cue"><em>"Hey! I'll be right with you — one sec!"</em></div>
+        <div class="cue tip">Smile is non-negotiable — it's the first thing they notice. Verbal acknowledgment counts even if you can't step over immediately.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">R</div>
+      <div class="step-title-area">
+        <div class="step-title">Read the Guest</div>
+        <div class="step-subtitle">Adapt your pace and approach to who's in front of you</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Open With</div>
+        <div class="cue"><em>"Been here before?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Adapt to Customer Type</div>
+        <div class="cue"><strong>Rushed:</strong> Speed up, go straight to recommendation: <em>"Quick one? I'd grab a Médio with granola and banana — we'll have it ready in a minute."</em></div>
+        <div class="cue"><strong>Browsing:</strong> Give them space, then: <em>"Take your time — happy to walk you through it when you're ready."</em></div>
+        <div class="cue"><strong>With kids:</strong> <em>"We've got a Mini that's perfect for little ones — they can pick their own toppings!"</em></div>
+        <div class="cue"><strong>Gym gear:</strong> <em>"Just finished training? Our Recovery bowl has 25g protein — it's basically a meal."</em></div>
+        <div class="cue"><strong>Couple/friends:</strong> <em>"Are you guys sharing or getting one each?"</em> — encourages individual purchases</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">E</div>
+      <div class="step-title-area">
+        <div class="step-title">Educate with Confidence</div>
+        <div class="step-subtitle">Walk the menu, anchor to larger sizes, use social proof</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Walk the Menu</div>
+        <div class="cue"><em>"So it's super easy — pick your size, then you choose unlimited toppings. As many as you want, no extra charge."</em></div>
+        <div class="cue"><em>"Most people go Medium or Grande — Grande's our best seller."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Premium Toppings</div>
+        <div class="cue"><em>"With Grande and Super, you also get access to our premium toppings like whey protein and fresh berries."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Pre-Built Options</div>
+        <div class="cue"><em>"If you don't want to build your own, we've got signature bowls like the Green Fuel — it's all done for you."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Describe, Don't Just List</div>
+        <div class="cue"><em>"The açaí is made in Brazil — it's super thick and creamy, not like a juice."</em></div>
+      </div>
+      <div class="do-dont">
+        <div class="do-box"><div class="label">✓ Do</div>Say "most people go Medium or Grande" — anchors away from Small using social proof.</div>
+        <div class="dont-box"><div class="label">✗ Don't</div>Don't list all four sizes equally. Skip Mini in your walkthrough unless asked.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">S</div>
+      <div class="step-title-area">
+        <div class="step-title">Suggest Up</div>
+        <div class="step-subtitle">Toppings, protein, smoothies, take-home — in that order</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Toppings</div>
+        <div class="cue"><em>"You should try the pumpkin seeds and chia on that — it's our best combo for crunch."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Protein (Either/Or)</div>
+        <div class="cue"><em>"Want whey or vegan protein in that?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Drizzles (Assumptive)</div>
+        <div class="cue"><em>"I'm going to finish that with honey — unless you want peanut butter?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Smoothie</div>
+        <div class="cue"><em>"We make fresh smoothies too — the Berry Mix with oat milk is amazing if you want something to sip on."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Take-Home</div>
+        <div class="cue"><em>"We've got the same açaí as a sorbet you can take home — it's in the freezer if you want to grab one."</em></div>
+        <div class="cue"><em>"We do breakfast kits you can make at home — comes with toppings and everything."</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- H -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">H</div>
+      <div class="step-title-area">
+        <div class="step-title">Handoff with Heart</div>
+        <div class="step-subtitle">Affirm, compliment, and plant the return visit</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"That's a great pick — enjoy!"</em></div>
+        <div class="cue"><em>"You're going to love that one."</em></div>
+        <div class="cue"><em>"See you tomorrow!"</em> — plants the seed for a return visit</div>
+        <div class="cue"><em>"Come back and let me know what you think!"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Compliment Their Build</div>
+        <div class="cue"><em>"That's a good-looking bowl — nice choices."</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BERRY ============ -->
+<div class="acronym-section" id="berry">
+  <div class="acronym-header">
+    <div class="acronym-big">BERRY</div>
+    <div class="acronym-summary"><strong>Best for:</strong> Brand-name recognition — the acronym IS the brand. Two R's create dual upsell moments. The final Y-step is a psychological closer that reinforces the purchase.</div>
+  </div>
+
+  <!-- B -->
+  <div class="step-card open">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">B</div>
+      <div class="step-title-area">
+        <div class="step-title">Be Welcoming</div>
+        <div class="step-subtitle">Like a friend welcoming you into their house — warm, not corporate</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"Hey! Welcome to The Berry Spot!"</em></div>
+        <div class="cue"><em>"Good afternoon! What can we build for you?"</em></div>
+        <div class="cue"><em>"Welcome back!"</em> — if you recognise them</div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Remember</div>
+        <div class="cue tip">Energy should feel like a friend welcoming you in, not a corporate script. Genuine warmth beats rehearsed lines every time.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">E</div>
+      <div class="step-title-area">
+        <div class="step-title">Explore</div>
+        <div class="step-subtitle">Find out their mood, need, and occasion</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"What brings you in today — a quick boost or something bigger?"</em></div>
+        <div class="cue"><em>"Are you fuelling up or treating yourself?"</em></div>
+        <div class="cue"><em>"First time here, or are you a regular?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If New</div>
+        <div class="cue"><em>"Love it — let me show you how it works. It's basically build-your-own açaí — you pick the size, we pile on the toppings."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Steer Toward Their Need</div>
+        <div class="cue"><em>"Anything you're in the mood for? Fruity, nutty, chocolatey?"</em> — helps you steer topping suggestions</div>
+        <div class="cue"><em>"Is this a meal for you or more of a snack?"</em> — steers to Grande/Super vs. Médio</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R1 -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">R</div>
+      <div class="step-title-area">
+        <div class="step-title">Recommend</div>
+        <div class="step-subtitle">Lead with personal picks — builds trust</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Personal Picks</div>
+        <div class="cue"><em>"I'd do the Grande with granola, banana, and honey — it's unreal."</em></div>
+        <div class="cue"><em>"If you like peanut butter, you need to try it with the cacao nibs — it's like a healthy Reese's."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Signature Bowls</div>
+        <div class="cue"><em>"Our Recovery bowl is insane if you're into fitness — peanut butter, protein, granola, chia. 25 grams of protein."</em></div>
+        <div class="cue"><em>"The Green Fuel with matcha chia pudding is our cleanest option — lots of sustained energy."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Size Anchoring</div>
+        <div class="cue"><em>"Grande is the sweet spot — big enough to be a meal, and you get the premium toppings."</em></div>
+        <div class="cue"><em>"That's our most popular combo — everyone loves that one."</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R2 -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">R</div>
+      <div class="step-title-area">
+        <div class="step-title">Raise</div>
+        <div class="step-subtitle">Upsell — protein, smoothie, extras, take-home</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Protein</div>
+        <div class="cue"><em>"Adding whey or vegan protein today?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Smoothie</div>
+        <div class="cue"><em>"Which smoothie are you having with that?"</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Lighter Upsell</div>
+        <div class="cue"><em>"Want fresh strawberries on top? It's only 60 cents and it makes it."</em></div>
+        <div class="cue"><em>"Have you tried our matcha lemonade? It's really refreshing with an açaí bowl."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Take-Home</div>
+        <div class="cue"><em>"We sell the açaí sorbet to take home too — same stuff we use here. It's in the freezer."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If They Say No</div>
+        <div class="cue tip">One attempt is enough. Don't push — <em>"All good — let's get this made for you!"</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Y -->
+  <div class="step-card">
+    <div class="step-header" onclick="toggleStep(this)">
+      <div class="step-letter">Y</div>
+      <div class="step-title-area">
+        <div class="step-title">"You're Going to Love It"</div>
+        <div class="step-subtitle">Affirm the purchase — reduces buyer's remorse</div>
+      </div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <div class="verbiage-group">
+        <div class="verbiage-label">Say This</div>
+        <div class="cue"><em>"You're going to love that — great choice."</em></div>
+        <div class="cue"><em>"That's one of the best combos we do."</em></div>
+        <div class="cue"><em>"Enjoy! Come back soon."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">If They Tried Something New</div>
+        <div class="cue"><em>"Let me know what you think of the cacao nibs — I think you'll be hooked."</em></div>
+      </div>
+      <div class="verbiage-group">
+        <div class="verbiage-label">Remember</div>
+        <div class="cue tip">The last thing they hear should make them feel good about their purchase. Affirm, don't just dismiss — compliment their build, their choice, their taste.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">The Berry Spot — Açaí Made in Brazil — Internal Training Document</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.acronym-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleStep(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
